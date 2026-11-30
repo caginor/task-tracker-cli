@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+*.egg-info/
+data/output.json
+data/app.log
+data/empty.json
+data/broken.json
+data/locked.json
