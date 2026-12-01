@@ -1,0 +1,7 @@
+[
+  {"title": "Задача 1", "priority": 3, "status": "open", "days_left": 6},
+  {"title": "Задача 2", "priority": 5, "status": "done", "days_left": 2},
+  {"title": "Задача 3", "priority": 5, "status": "open", "days_left": 1},
+  {"title": "Задача 4", "priority": 2, "status": "done", "days_left": 5},
+  {"title": "Задача 5", "priority": 4, "status": "open", "days_left": 3}
+]
