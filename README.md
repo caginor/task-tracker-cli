@@ -87,6 +87,21 @@ python main.py -i data/input.json --mode stats
 ```bash
 python -m unittest discover tests -v
 ```
+## Отчет по лабораторной работе
+
+### 1. Вывод тестов
+![Вывод тестов](https://github.com/caginor/task-tracker-cli/blob/main/tests_image/дымовые%20тесты.png?raw=true)
+
+### 2. Проверка негативных сценариев
+![Сценарии](https://github.com/caginor/task-tracker-cli/blob/main/tests_image/6%20сценариев.png?raw=true)
+
+### 3. Режимы работы (process, analyze, stats)
+![Режим process](https://github.com/caginor/task-tracker-cli/blob/main/tests_image/mode%20process.png?raw=true)
+![Режим analyze](https://github.com/caginor/task-tracker-cli/blob/main/tests_image/mode%20analyze.png?raw=true)
+![Режим stats](https://github.com/caginor/task-tracker-cli/blob/main/tests_image/mode%20stats.png?raw=true)
+
+### 4. Справка --help
+![Справка](https://github.com/caginor/task-tracker-cli/blob/main/tests_image/--help.png?raw=true)
 
 ## Автор
 
