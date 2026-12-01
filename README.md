@@ -3,37 +3,48 @@
 ![Python](https://img.shields.io/badge/python-3.8%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
+Консольная утилита для фильтрации и анализа задач из JSON-файла. Построена на коде лабораторной работы № 8 (замыкания, декораторы, классы-анализаторы).
+
 Репозиторий: https://github.com/caginor/task-tracker-cli
 
 ## Вариант
 
-Вариант лабораторной № 8: **Closure_2** (Система управления задачами,
-Task Tracker). Предметная область: задачи команды разработчиков.
+Вариант лабораторной № 8: **Closure_2** (Система управления задачами, Task Tracker). 
+Предметная область: задачи команды разработчиков. 
 Тип данных: `list[dict]`.
-Формат файла: **JSON** (название, приоритет, статус, дни до дедлайна)
+Формат входных данных: **JSON** (название, приоритет, статус, дни до дедлайна).
 
 ## Структура проекта
 
 ```text
 task-tracker-cli/
-├── data/
-│   └── input.json       # входные данные
-├── examples/
-│   └── demo_usage.sh    # примеры команд
-├── src/
-│   └── tasktracker/     # пакет с логикой
-├── tests/               # тесты
-├── .gitignore
-├── LICENSE
-├── main.py              # точка входа (CLI)
 ├── README.md
-└── requirements.txt
+├── LICENSE
+├── requirements.txt
+├── .gitignore
+├── main.py
+├── data/
+│   └── input.json
+├── src/
+│   └── tasktracker/
+│       ├── __init__.py
+│       ├── factories/    (transformers.py)
+│       ├── decorators/   (tools.py)
+│       ├── analyzers/    (analyzer.py)
+│       └── pipeline/     (processor.py)
+├── tests/
+└── examples/
+    └── demo_usage.sh
+```
+
 ## Установка и требования
 
-Python 3.8+, внешние библиотеки не нужны.
+Python 3.8+, внешние зависимости не нужны.
 
-    git clone https://github.com/caginor/task-tracker-cli.git
-    cd task-tracker-cli
+```bash
+git clone https://github.com/caginor/task-tracker-cli.git
+cd task-tracker-cli
+```
 
 ## Примеры запуска
 
@@ -43,6 +54,9 @@ python main.py -i data/input.json -o data/output.json --mode process -v
 python main.py -i data/input.json --mode process --min-priority 4 --status open
 python main.py -i data/input.json --mode analyze --min-priority 4 --days-left 3
 python main.py -i data/input.json --mode stats
+```
+
+Режим `stats` показывает: количество задач, диапазон приоритетов, диапазон дней до дедлайна, распределение по статусам.
 
 ## Формат входного файла
 
@@ -50,9 +64,9 @@ python main.py -i data/input.json --mode stats
 [
   {"title": "Задача 1", "priority": 3, "status": "open", "days_left": 6}
 ]
+```
 
-Обязательные поля: `title` (str), `priority` (int), `status` (str),
-`days_left` (int).
+Обязательные поля: `title` (str), `priority` (int), `status` (str), `days_left` (int).
 
 ## Аргументы CLI
 
@@ -66,13 +80,13 @@ python main.py -i data/input.json --mode stats
 | --status | — | str | нет | None | задачи с заданным статусом |
 | --days-left | — | int | нет | None | до дедлайна не более N дней |
 
-Коды выхода: 0 — успех; 1 — нет файла / папка / нет прав на чтение;
-2 — нет прав на запись; 3 — битый JSON или неверная структура.
+Коды выхода: 0 — успех; 1 — нет файла / папка / нет прав на чтение; 2 — нет прав на запись; 3 — битый JSON или неверная структура.
 
 ## Тесты
 
 ```bash
 python -m unittest discover tests -v
+```
 
 ## Автор
 
