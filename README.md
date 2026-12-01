@@ -1,1 +1,79 @@
 # Task Tracker CLI
+
+![Python](https://img.shields.io/badge/python-3.8%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+Репозиторий: https://github.com/caginor/task-tracker-cli
+
+## Вариант
+
+Вариант лабораторной № 8: **Closure_2** (Система управления задачами,
+Task Tracker). Предметная область: задачи команды разработчиков.
+Тип данных: `list[dict]`.
+Формат файла: **JSON** (название, приоритет, статус, дни до дедлайна)
+
+## Структура проекта
+
+```text
+task-tracker-cli/
+├── data/
+│   └── input.json       # входные данные
+├── examples/
+│   └── demo_usage.sh    # примеры команд
+├── src/
+│   └── tasktracker/     # пакет с логикой
+├── tests/               # тесты
+├── .gitignore
+├── LICENSE
+├── main.py              # точка входа (CLI)
+├── README.md
+└── requirements.txt
+## Установка и требования
+
+Python 3.8+, внешние библиотеки не нужны.
+
+    git clone https://github.com/caginor/task-tracker-cli.git
+    cd task-tracker-cli
+
+## Примеры запуска
+
+```bash
+python main.py --help
+python main.py -i data/input.json -o data/output.json --mode process -v
+python main.py -i data/input.json --mode process --min-priority 4 --status open
+python main.py -i data/input.json --mode analyze --min-priority 4 --days-left 3
+python main.py -i data/input.json --mode stats
+
+## Формат входного файла
+
+```json
+[
+  {"title": "Задача 1", "priority": 3, "status": "open", "days_left": 6}
+]
+
+Обязательные поля: `title` (str), `priority` (int), `status` (str),
+`days_left` (int).
+
+## Аргументы CLI
+
+| Аргумент | Короткий | Тип | Обязательный | По умолчанию | Назначение |
+|---|---|---|---|---|---|
+| --input | -i | str | да | — | путь к входному файлу |
+| --output | -o | str | нет | data/output.json | путь к результату (режим process) |
+| --mode | -m | str (process/analyze/stats) | нет | process | режим работы |
+| --verbose | -v | флаг | нет | False | подробный вывод шагов |
+| --min-priority | — | int | нет | None | приоритет не ниже |
+| --status | — | str | нет | None | задачи с заданным статусом |
+| --days-left | — | int | нет | None | до дедлайна не более N дней |
+
+Коды выхода: 0 — успех; 1 — нет файла / папка / нет прав на чтение;
+2 — нет прав на запись; 3 — битый JSON или неверная структура.
+
+## Тесты
+
+```bash
+python -m unittest discover tests -v
+
+## Автор
+
+Шутылев Михаил Антонович, ИТ-1.
